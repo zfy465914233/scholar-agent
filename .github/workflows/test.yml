@@ -15,7 +15,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: 'pip'
-      - run: pip install ruff
+      # Pinned: an unpinned ruff drifts with every release (new rules, new formatting).
+      # Keep in sync with the rev in .pre-commit-config.yaml.
+      - run: pip install "ruff==0.17.6"
       - run: ruff check src/ tests/ scripts/check_dist.py
       - run: ruff format --check src/ tests/ scripts/check_dist.py
 
