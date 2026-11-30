@@ -2,7 +2,7 @@
 
 > 版本 v1.0 | 2026-06-17
 > 目的:定义「最好的知识沉淀」的标准与落地机制。所有 knowledge 卡按此生产;scholar-agent 工具按此演进。
-> 背景:用户痛点——knowledge 卡「没实用价值,还得自己上网查」。根因诊断见 `../ISSUES.md` F 组(save_research 是无源摘要存储器)。
+> 背景:用户痛点——knowledge 卡「没实用价值,还得自己上网查」。根因诊断（2026-06-17）：当时 `save_research` 只存摘要 + 链接，不带一手资料，卡片做不到自给自足。
 > 现状说明(2026-11-30):第二节「现状 / 缺口」列与第三节末尾「validator 当前不存在」是 2026-06-17 的诊断快照。此后已落地:`validate_knowledge` / `lint_knowledge` / `scan_stale_knowledge` / `scan_dead_links` 四个治理工具、`save_research` 的 `source_years` / `info_freshness` 时效字段、`fetch_url` 一手抓取 + 本地快照。八维标准本身不变;现状以代码为准。
 
 ---
