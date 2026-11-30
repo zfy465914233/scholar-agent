@@ -370,9 +370,8 @@ def math_depth_checks(metadata: dict[str, str], body: str, sections: dict[str, s
             if not symbol_inline.search(method_text):
                 errors.append("heavy_math_requires_symbol_definitions")
 
-    elif math_depth == "light":
-        if not has_any_latex:
-            errors.append("light_math_requires_latex_formulas")
+    elif math_depth == "light" and not has_any_latex:
+        errors.append("light_math_requires_latex_formulas")
 
     return errors
 
