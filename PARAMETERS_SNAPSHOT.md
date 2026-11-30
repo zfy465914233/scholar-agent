@@ -2,6 +2,8 @@
 
 Complete extraction of all tunable parameters, constants, thresholds, and formulas from the scholar-agent codebase. Each entry includes file path, line number, current value, and what it controls.
 
+> Snapshot taken 2026-05-08. The paths (`scripts/academic/…`, `mcp_server.py`) predate the `src/scholar_agent/` layout, and values and line numbers are as of that date — the code is authoritative, not this file.
+
 ---
 
 ## 1. `scripts/academic/scoring.py`
