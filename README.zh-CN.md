@@ -28,6 +28,9 @@
 
 ## MindPulse 学术套件 (MindPulse Academic Suite)
 
+> [!NOTE]
+> **状态（2026-11-30）：** `https://mindpulse.top` 托管版 PaperPulse 已于 2026-09-28 随服务器到期下线，本节的云端一侧按原文不可用。集成代码完好，可对接**自部署的 PaperPulse**——在 `.scholar.json` 里把 `paperpulse_url` 指向你的实例即可。`import_paperpulse_note` 与 `scholar-agent graph sync` 是服务端直接请求该地址，任意 origin 均可。浏览器「一键同步」走的回环路径（`/import-markdown`、`/graph`）另有一层 origin 白名单，只放行 `https://mindpulse.top` 或 `http://localhost` / `http://127.0.0.1`，因此自部署实例需从 localhost 提供服务才能走通这条路径。
+
 Scholar Agent 是 **MindPulse 学术套件** 的一部分，形成了本地开源工具与云端全托管服务之间的强大协同：
 
 * 🌌 **Scholar Agent** (开源 & 本地): 一个本地优先的知识飞轮，通过 MCP (Model Context Protocol) 与您的 IDE 深度集成。它将研究成果保存为本地 Markdown 知识卡片，逐步构建您的专属个人 LLM-Wiki。

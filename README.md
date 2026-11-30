@@ -29,6 +29,9 @@
 
 ## MindPulse Academic Suite
 
+> [!NOTE]
+> **Status (2026-11-30):** the hosted PaperPulse service at `https://mindpulse.top` went offline on 2026-09-28 when its server expired, so the cloud side of this section is not available as written. The integration code is intact and works against a **self-hosted PaperPulse** deployment — set `paperpulse_url` in `.scholar.json` to your instance. `import_paperpulse_note` and `scholar-agent graph sync` talk to that URL server-side, so any origin works. The browser "one-click" loopback path (`/import-markdown`, `/graph`) is additionally gated by an origin allowlist that only admits `https://mindpulse.top` or `http://localhost` / `http://127.0.0.1`, so a self-hosted instance must be served from localhost for that path.
+
 Scholar Agent is part of the **MindPulse Academic Suite**, forming a powerful synergy between local open-source tools and fully-managed cloud services:
 
 * 🌌 **Scholar Agent** (Open Source & Local): A local-first knowledge flywheel that integrates with your IDE via MCP (Model Context Protocol). It saves research answers as local Markdown knowledge cards, building your custom personal LLM-Wiki.
