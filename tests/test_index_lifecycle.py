@@ -59,14 +59,17 @@ class TestStaleScanMemo:
     def test_rescans_after_ttl(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         notes, index = _make_tree(tmp_path)
         monkeypatch.setattr(il, "_scan_dirs", lambda: [notes])
-        # ttl=0 → every call expires the cached verdict and re-scans.
+        # ttl=0 expires the verdict on the next tick of time.monotonic(); it does not
+        # mean "never cache". BoundedMemo only treats an entry as expired once
+        # time.monotonic() - ts > ttl, and on Windows before Python 3.13 that clock
+        # advances in ~15.6 ms steps, so two calls inside one step reuse the verdict.
         monkeypatch.setattr(il, "_stale_scan_memo", BoundedMemo(bound=8, ttl_seconds=0.0))
 
         assert il._is_stale_vs_files(index) is False
-        # An explicit mtime: on Windows before Python 3.13, file timestamps move in
-        # ~15.6 ms clock ticks, so a card written right after the index can carry the
-        # same mtime and would not count as newer.
+        # The card gets an explicit mtime: on that same coarse clock, a card written
+        # right after the index can carry the same timestamp and not count as newer.
         _add_card(notes, mtime=index.stat().st_mtime + 10)
+        time.sleep(0.02)  # let the monotonic clock move at least one step
         assert il._is_stale_vs_files(index) is True
 
     def test_index_mtime_change_forces_rescan(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

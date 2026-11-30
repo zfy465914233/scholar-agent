@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Corrected the 0.1.0 release year (2025 → 2026).
-- CI is green again on Windows for Python 3.10–3.12: the index staleness TTL test depended on file-timestamp resolution and got an explicit mtime.
+- CI is green again on Windows for Python 3.10–3.12. The index staleness TTL test assumed that `ttl=0` means "never cached" and that a file written later always has a later mtime; on Windows before Python 3.13 both `time.monotonic()` and file timestamps move in ~15.6 ms steps. The test now waits one clock step and gives the card an explicit mtime.
 
 ## [0.1.0] - 2026-05-28
 
