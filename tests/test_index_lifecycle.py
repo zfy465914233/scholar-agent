@@ -63,7 +63,10 @@ class TestStaleScanMemo:
         monkeypatch.setattr(il, "_stale_scan_memo", BoundedMemo(bound=8, ttl_seconds=0.0))
 
         assert il._is_stale_vs_files(index) is False
-        _add_card(notes)
+        # An explicit mtime: on Windows before Python 3.13, file timestamps move in
+        # ~15.6 ms clock ticks, so a card written right after the index can carry the
+        # same mtime and would not count as newer.
+        _add_card(notes, mtime=index.stat().st_mtime + 10)
         assert il._is_stale_vs_files(index) is True
 
     def test_index_mtime_change_forces_rescan(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -78,9 +81,7 @@ class TestStaleScanMemo:
         index.write_text('{"documents": []}', encoding="utf-8")
         assert il._is_stale_vs_files(index) is False
 
-    def test_ensure_ready_clears_memo_after_rebuild(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_ensure_ready_clears_memo_after_rebuild(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         notes, index = _make_tree(tmp_path)
         _add_card(notes, mtime=time.time() - 50)  # newer than the index -> stale
         monkeypatch.setattr(il, "_scan_dirs", lambda: [notes])
