@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Test suite isolated from the developer's real Scholar data (temporary `SCHOLAR_HOME` per test); a full run completes in seconds.
 - README tool lists cover all 21 tools with one-line descriptions and the `SCHOLAR_TOOLSET` groups; CONTRIBUTING no longer hard-codes tool or test counts.
+- CI lint job pins `ruff` to 0.17.6, the same version pre-commit uses, and the tree is formatted with it. The job had been failing because the unpinned install picked up whatever ruff had just released.
 
 ### Removed
 
@@ -26,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Corrected the 0.1.0 release year (2025 → 2026).
+- CI is green again on Windows for Python 3.10–3.12: the index staleness TTL test depended on file-timestamp resolution and got an explicit mtime.
 
 ## [0.1.0] - 2026-05-28
 
