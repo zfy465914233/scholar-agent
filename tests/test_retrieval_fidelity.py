@@ -31,10 +31,7 @@ def _index(docs: list[dict]) -> Path:
 
 def _docs(*specs: tuple[str, str]) -> list[dict]:
     # (doc_id, trust) with identical search_text so BM25 ties and trust decides.
-    return [
-        {"doc_id": did, "title": "topic", "search_text": _QUERY, "trust": trust}
-        for did, trust in specs
-    ]
+    return [{"doc_id": did, "title": "topic", "search_text": _QUERY, "trust": trust} for did, trust in specs]
 
 
 class TestTrustTier(unittest.TestCase):

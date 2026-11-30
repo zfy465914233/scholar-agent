@@ -69,9 +69,7 @@ class TestGraphHttpEndpoint(unittest.TestCase):
 
     def test_graph_success_with_bearer_and_cors(self) -> None:
         self._set_config(paperpulse_token="mock-token")
-        with patch(
-            "scholar_agent.engine.graph_export.build_graph_export", return_value=GRAPH_FIXTURE
-        ) as mock_export:
+        with patch("scholar_agent.engine.graph_export.build_graph_export", return_value=GRAPH_FIXTURE) as mock_export:
             status, body, headers = self._get(
                 "/graph",
                 {"Origin": "https://mindpulse.top", "Authorization": "Bearer mock-token"},
@@ -132,16 +130,12 @@ class TestGraphHttpEndpoint(unittest.TestCase):
     def test_graph_local_only_query_param(self) -> None:
         self._set_config(paperpulse_token="mock-token")
         headers = {"Origin": "https://mindpulse.top", "Authorization": "Bearer mock-token"}
-        with patch(
-            "scholar_agent.engine.graph_export.build_graph_export", return_value=GRAPH_FIXTURE
-        ) as mock_export:
+        with patch("scholar_agent.engine.graph_export.build_graph_export", return_value=GRAPH_FIXTURE) as mock_export:
             status, _, _ = self._get("/graph?local_only=1", headers)
             self.assertEqual(status, 200)
             mock_export.assert_called_once_with(include_cloud=False)
 
-        with patch(
-            "scholar_agent.engine.graph_export.build_graph_export", return_value=GRAPH_FIXTURE
-        ) as mock_export:
+        with patch("scholar_agent.engine.graph_export.build_graph_export", return_value=GRAPH_FIXTURE) as mock_export:
             status, _, _ = self._get("/graph", headers)
             self.assertEqual(status, 200)
             mock_export.assert_called_once_with(include_cloud=True)

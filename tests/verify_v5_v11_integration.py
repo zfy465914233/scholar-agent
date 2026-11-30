@@ -743,7 +743,9 @@ def test_v11() -> None:
 
     # V11-4: search_conf_papers _CONF_CATALOG iteration works with _VenueSpec
     # Check that _CONF_CATALOG.keys() is used correctly
-    conf_match = re.search(r"def search_conf_papers.*?(?=\n    @tool|\n    def |\nclass |\Z)", academic_source, re.DOTALL)
+    conf_match = re.search(
+        r"def search_conf_papers.*?(?=\n    @tool|\n    def |\nclass |\Z)", academic_source, re.DOTALL
+    )
     if conf_match:
         conf_body = conf_match.group(0)
         # Check that _upper_map builds from _CONF_CATALOG
@@ -757,7 +759,9 @@ def test_v11() -> None:
         _report("V11-4", False, "Could not extract search_conf_papers function body")
 
     # V11-5: extract_paper_images passes through image list correctly
-    ext_match = re.search(r"def extract_paper_images.*?(?=\n    @tool|\n    def |\nclass |\Z)", academic_source, re.DOTALL)
+    ext_match = re.search(
+        r"def extract_paper_images.*?(?=\n    @tool|\n    def |\nclass |\Z)", academic_source, re.DOTALL
+    )
     if ext_match:
         ext_body = ext_match.group(0)
         # Check that images list is returned directly from the tool

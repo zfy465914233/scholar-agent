@@ -570,9 +570,7 @@ class PaperStore:
         ``source='manual'`` are never touched. Returns the number deleted.
         """
         with self._cursor() as cur:
-            cur.execute(
-                "SELECT id, source_key, target_key, rel_type FROM paper_relations WHERE source = 'paperpulse'"
-            )
+            cur.execute("SELECT id, source_key, target_key, rel_type FROM paper_relations WHERE source = 'paperpulse'")
             to_delete = [
                 row["id"]
                 for row in cur.fetchall()

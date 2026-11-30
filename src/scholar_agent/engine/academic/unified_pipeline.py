@@ -622,6 +622,7 @@ def _persist_results(
     """
     try:
         with _open_store() as store, store.transaction():
+
             def _persist(p: dict[str, Any], status: str, **extra: Any) -> None:
                 row_id = store.upsert_paper(p)
                 fields: dict[str, Any] = {"recommendation_score": p.get("_heuristic_score", 0), **extra}

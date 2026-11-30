@@ -1129,4 +1129,3 @@ def register_academic_tools(
             ensure_ascii=False,
             indent=2,
         )
-

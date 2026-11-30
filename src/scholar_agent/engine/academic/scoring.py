@@ -71,6 +71,7 @@ def _safe_priority(raw: Any) -> float:
         return 1.0
     return priority if priority > 0 else 1.0
 
+
 # Quality: flat weighted lexicon — each term has a pre-assigned weight.
 # Sum all matching weights, cap at _CEILING.  No branching logic.
 _QUALITY_WEIGHTS: dict[str, float] = {

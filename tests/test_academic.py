@@ -83,8 +83,7 @@ class TestScoring(unittest.TestCase):
         self.assertEqual(scored_cvpr[0]["scores"]["venue_rank"], "A")
         # venue is a pure add-on: identical paper, +1.0 for CCF-A
         self.assertAlmostEqual(
-            scored_cvpr[0]["scores"]["recommendation"]
-            - scored_none[0]["scores"]["recommendation"],
+            scored_cvpr[0]["scores"]["recommendation"] - scored_none[0]["scores"]["recommendation"],
             1.0,
             places=2,
         )

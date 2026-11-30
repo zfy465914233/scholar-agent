@@ -14,9 +14,7 @@ def _has_downgrade_warning(out: dict) -> bool:
 class TestValidateClaimsGrounding(unittest.TestCase):
     def test_strips_invalid_evidence_ids(self) -> None:
         ans = {
-            "supporting_claims": [
-                {"claim": "x" * 25, "evidence_ids": ["e1", "e9"], "confidence": "high"}
-            ],
+            "supporting_claims": [{"claim": "x" * 25, "evidence_ids": ["e1", "e9"], "confidence": "high"}],
             "uncertainty": [],
         }
         out = validate_claims(ans, {"e1"})

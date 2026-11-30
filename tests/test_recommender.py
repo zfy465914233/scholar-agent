@@ -219,14 +219,12 @@ class TestGenerateRecommendationsE2E:
         if raw_view:
             raw_keys = set(raw_view[0].keys())
             assert raw_keys & internal_markers, (
-                "papers_raw should carry pipeline-internal fields for shell consumers; "
-                f"got keys={sorted(raw_keys)}"
+                f"papers_raw should carry pipeline-internal fields for shell consumers; got keys={sorted(raw_keys)}"
             )
             # The clean view must not share any internal marker with the raw view.
             clean_keys = set(result["papers"][0].keys())
             assert not (clean_keys & internal_markers), (
-                "internal marker leaked into clean papers: "
-                f"{clean_keys & internal_markers}"
+                f"internal marker leaked into clean papers: {clean_keys & internal_markers}"
             )
 
         # datetime values are normalized — the whole result (papers AND
@@ -237,9 +235,7 @@ class TestGenerateRecommendationsE2E:
         # No datetime survived anywhere in the raw view either.
         for raw in raw_view:
             for value in raw.values():
-                assert not isinstance(value, datetime), (
-                    f"datetime leaked in papers_raw entry: {raw.get('arxiv_id')}"
-                )
+                assert not isinstance(value, datetime), f"datetime leaked in papers_raw entry: {raw.get('arxiv_id')}"
 
     def test_empty_fetch_returns_stable_schema(self, tmp_path):
         with (

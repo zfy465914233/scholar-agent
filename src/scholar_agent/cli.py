@@ -1472,8 +1472,7 @@ def _run_report_dead_links(
     summary = report["summary"]
     print(
         f"Checked {report['urls_checked']} URL(s) across {report['cards_checked']} "
-        f"card(s) in {knowledge_dir}:  "
-        + "  ".join(f"{k}={v}" for k, v in sorted(summary.items()))
+        f"card(s) in {knowledge_dir}:  " + "  ".join(f"{k}={v}" for k, v in sorted(summary.items()))
     )
     print()
     dead = [r for r in results if r["status"] == "dead"]

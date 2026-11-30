@@ -243,9 +243,7 @@ def validate_claims(answer: dict[str, Any], valid_evidence_ids: set[str]) -> dic
 
         # Grounding: downgrade high-confidence overclaims in the same pass.
         if str(current.get("confidence", "")).lower() == "high":
-            hits = sorted(
-                t for t in _OVERCLAIM_TERMS if t in str(current.get("claim", "")).lower()
-            )
+            hits = sorted(t for t in _OVERCLAIM_TERMS if t in str(current.get("claim", "")).lower())
             if hits:
                 current["confidence"] = "medium"
                 warnings.append(

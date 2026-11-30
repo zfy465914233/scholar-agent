@@ -55,9 +55,7 @@ _POLITE_DELAY_S = 0.2  # pause between per-paper context fetches
 # rel_type values kept verbatim from the cloud contract.
 _SEMANTIC_REL_TYPES = ("extends", "improves_upon", "baseline_for", "variant_of")
 
-_TOKEN_EXPIRED_MSG = (
-    "paperpulse_token expired — re-login to PaperPulse and update paperpulse_token in .scholar.json"
-)
+_TOKEN_EXPIRED_MSG = "paperpulse_token expired — re-login to PaperPulse and update paperpulse_token in .scholar.json"
 
 
 class _AuthError(Exception):
@@ -130,9 +128,7 @@ def _target_info(item: dict[str, Any]) -> tuple[str | None, str | None, str]:
     return (str(arxiv_id) if arxiv_id else None, str(uuid) if uuid else None, title)
 
 
-def _target_key(
-    item: dict[str, Any], title_map: dict[str, str], local_arxivs: set[str]
-) -> tuple[str | None, str, str]:
+def _target_key(item: dict[str, Any], title_map: dict[str, str], local_arxivs: set[str]) -> tuple[str | None, str, str]:
     """Relation key for a target paper + how it was matched.
 
     Returns ``(key, title, match_method)`` where *match_method* is
@@ -163,7 +159,9 @@ def _extract_relations(
         except (TypeError, ValueError):
             return 1.0
 
-    def _rel(source: str, target: str, rel_type: str, item: dict[str, Any], title: str, match_method: str, reason: Any) -> dict[str, Any]:
+    def _rel(
+        source: str, target: str, rel_type: str, item: dict[str, Any], title: str, match_method: str, reason: Any
+    ) -> dict[str, Any]:
         return {
             "source_key": source,
             "target_key": target,

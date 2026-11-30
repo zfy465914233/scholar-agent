@@ -227,8 +227,7 @@ def check_dead_links(
 
     if offline:
         url_results = {
-            u: {"url": u, "status": "skipped", "status_code": None, "reason": "offline mode"}
-            for u in unique_urls
+            u: {"url": u, "status": "skipped", "status_code": None, "reason": "offline mode"} for u in unique_urls
         }
     else:
         url_results = _check_urls(unique_urls, concurrency=concurrency, timeout=timeout)
@@ -236,9 +235,7 @@ def check_dead_links(
     rows: list[dict[str, Any]] = []
     counts: dict[str, int] = {}
     for url, refs in url_to_cards.items():
-        res = url_results.get(
-            url, {"status": "unknown", "status_code": None, "reason": "not checked"}
-        )
+        res = url_results.get(url, {"status": "unknown", "status_code": None, "reason": "not checked"})
         status = str(res.get("status") or "unknown")
         counts[status] = counts.get(status, 0) + len(refs)
         for cid, cpath in refs:
@@ -261,9 +258,7 @@ def check_dead_links(
     if write:
         # Unique cards citing at least one dead URL. ``skipped`` (offline) and
         # ``transient`` never count as dead — only confirmed 4xx does.
-        dead_card_paths = sorted(
-            {r["card_path"] for r in rows if r["status"] == "dead" and r["card_path"]}
-        )
+        dead_card_paths = sorted({r["card_path"] for r in rows if r["status"] == "dead" and r["card_path"]})
         for cpath in dead_card_paths:
             try:
                 if _mark_stale(Path(cpath)):

@@ -227,17 +227,13 @@ def _normalize_paper(p: dict[str, Any]) -> dict[str, Any]:
     arxiv_id = p.get("arxiv_id") or p.get("paper_id") or ""
     abstract = p.get("abstract") or p.get("summary") or ""
     url = p.get("url") or (f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else "")
-    published_date = (
-        p.get("published_date") or p.get("published") or p.get("publicationDate") or ""
-    )
+    published_date = p.get("published_date") or p.get("published") or p.get("publicationDate") or ""
 
     raw_scores = p.get("scores")
     src_scores = raw_scores if isinstance(raw_scores, dict) else {}
     scores: dict[str, Any] = {
         "fit": src_scores.get("fit", round(p.get("relevance_score", 0) or 0, 2)),
-        "recommendation": src_scores.get(
-            "recommendation", p.get("_heuristic_score", 0) or 0
-        ),
+        "recommendation": src_scores.get("recommendation", p.get("_heuristic_score", 0) or 0),
     }
     for key in ("llm_novelty", "llm_credibility"):
         if key in src_scores:
