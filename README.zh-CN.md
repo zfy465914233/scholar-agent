@@ -342,8 +342,10 @@ Scholar Agent 作为 MCP 服务器运行，直接接入你的工具：
 | `SCHOLAR_ACADEMIC` | 否 | 设为 `1` 启用学术工具 |
 | `SCHOLAR_TOOLSET` | 否 | 服务端暴露哪些工具。未设置、`default` 或 `all` = 全部；否则是逗号 / 空格 / `+` 分隔的分组列表——`core`（知识读写）、`paper`（图谱、PaperPulse 导入和学术工具）、`maintenance`（只读治理扫描）。未知分组会在启动时报错退出并列出合法取值。 |
 | `SCHOLAR_HOME` | 否 | 覆盖 Scholar home。未设置时，配置/索引默认在 `~/.scholar/`，知识数据默认在 `~/scholar/`；设置后，两者都放在 `SCHOLAR_HOME` 下。 |
-| `S2_API_KEY` | 否 | Semantic Scholar API key（[免费申请](https://api.semanticscholar.org/)） |
+| `S2_API_KEY` | 否 | Semantic Scholar API key（[免费申请](https://api.semanticscholar.org/)），由论文检索模块以 `x-api-key` 头发出。不设置时请求不带鉴权，走公共限速。 |
 | `LLM_API_KEY` | 否 | LLM API key（用于高级合成管线） |
+
+这些变量必须出现在服务进程的环境里——`scholar-agent install <host> --write` 生成的 `env` 块，或你的 shell。项目不加载 `.env` 文件（没有 dotenv 加载），把 key 写进去不会生效。
 
 ### 配置文件
 

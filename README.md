@@ -346,8 +346,10 @@ Knowledge is indexed with **BM25** for fast keyword search — no external depen
 | `SCHOLAR_ACADEMIC` | No | Set to `1` to enable academic tools |
 | `SCHOLAR_TOOLSET` | No | Which tools the server exposes. Unset, `default` or `all` = everything; otherwise a comma / space / `+` separated list of groups — `core` (knowledge read/write), `paper` (graph, PaperPulse import and the academic tools), `maintenance` (read-only governance scans). An unknown group aborts startup with the legal values. |
 | `SCHOLAR_HOME` | No | Override Scholar home. When unset, config/indexes default to `~/.scholar/` and knowledge data defaults to `~/scholar/`; when set, both are rooted in `SCHOLAR_HOME`. |
-| `S2_API_KEY` | No | Semantic Scholar API key ([get one free](https://api.semanticscholar.org/)) |
+| `S2_API_KEY` | No | Semantic Scholar API key ([get one free](https://api.semanticscholar.org/)), sent as `x-api-key` by the paper search modules. Without it, requests go out unauthenticated on the public rate limit. |
 | `LLM_API_KEY` | No | LLM API key for advanced synthesis pipeline |
+
+These must be present in the server process's environment — the `env` block that `scholar-agent install <host> --write` generates, or your shell. The project does not load a `.env` file (there is no dotenv loading), so putting a key there has no effect.
 
 ### Config File
 
