@@ -56,10 +56,10 @@ python -m pytest
 
 ```bash
 # Lint
-ruff check src/ tests/
+ruff check src/ tests/ scripts/check_dist.py
 
 # Format
-ruff format src/ tests/
+ruff format src/ tests/ scripts/check_dist.py
 
 # Type check
 mypy src/scholar_agent/
@@ -67,6 +67,8 @@ mypy src/scholar_agent/
 # All checks at once
 make lint
 ```
+
+Ruff version matters: CI (`lint` job in `.github/workflows/test.yml`) and `.pre-commit-config.yaml` pin the same ruff release, and the tree is formatted with it. `pip install -e ".[dev]"` installs an unpinned ruff, so a newer release may flag or reformat files that CI accepts. Match the pinned `rev` (`pip install "ruff==<rev>"`) or run `pre-commit run --all-files`, which uses the pinned version.
 
 ## Testing Your Changes
 
