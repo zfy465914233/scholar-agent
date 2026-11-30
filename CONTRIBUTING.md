@@ -35,7 +35,7 @@ scholar-agent/
 │   │   └── ...                # Research, synthesis, governance, graph
 │   ├── schemas/               # JSON schemas + routing policy
 │   ├── templates/             # Paper analysis templates (zh/en)
-│   ├── config_data/           # Default configuration files
+│   ├── adapters/              # Academic MCP tools (mcp_academic.py) + loopback HTTP sync server (http_server.py)
 │   ├── config/                # Config loading, paths, profiles
 │   ├── installers/            # MCP registration for Claude/VSCode/OpenCode
 │   ├── skills/                # Claude Code skill definition

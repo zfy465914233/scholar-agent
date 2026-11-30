@@ -258,7 +258,7 @@ Scholar Agent runs as an MCP server, integrating directly into your tools:
 - **VS Code Copilot** — `scholar-agent install vscode --write`
 - **OpenCode** — `scholar-agent install opencode --write`
 
-**Built-in tools** (always available — 13). The *Toolset* column is the `SCHOLAR_TOOLSET` group the tool belongs to:
+**Built-in tools** (13, registered without `SCHOLAR_ACADEMIC`; `SCHOLAR_TOOLSET` can narrow them to the groups below). The *Toolset* column is the `SCHOLAR_TOOLSET` group the tool belongs to:
 
 | Tool | Toolset | Description |
 |------|---------|-------------|

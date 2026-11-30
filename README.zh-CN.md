@@ -254,7 +254,7 @@ Scholar Agent 作为 MCP 服务器运行，直接接入你的工具：
 - **VS Code Copilot** — `scholar-agent install vscode --write`
 - **OpenCode** — `scholar-agent install opencode --write`
 
-**内置工具**（始终可用——13 个）。*Toolset* 列是该工具所属的 `SCHOLAR_TOOLSET` 分组：
+**内置工具**（13 个，无需 `SCHOLAR_ACADEMIC` 即注册；`SCHOLAR_TOOLSET` 可按下方分组收窄）。*Toolset* 列是该工具所属的 `SCHOLAR_TOOLSET` 分组：
 
 | 工具 | Toolset | 说明 |
 |------|---------|------|
