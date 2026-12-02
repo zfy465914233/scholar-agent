@@ -110,6 +110,40 @@ class TestGraphHttpEndpoint(unittest.TestCase):
             urllib.request.urlopen(req)
         self.assertEqual(cm.exception.code, 403)
 
+    def test_graph_configured_origin_is_allowed_and_default_is_gone(self) -> None:
+        self._set_config(
+            paperpulse_token="mock-token",
+            paperpulse_allowed_origins=["https://pp.example.com"],
+        )
+        with patch("scholar_agent.engine.graph_export.build_graph_export", return_value=GRAPH_FIXTURE):
+            status, body, headers = self._get(
+                "/graph",
+                {"Origin": "https://pp.example.com", "Authorization": "Bearer mock-token"},
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(body, GRAPH_FIXTURE)
+            self.assertEqual(headers.get("Access-Control-Allow-Origin"), "https://pp.example.com")
+
+            # The default origin is no longer on the list. The 403 body is not JSON, so ask directly.
+            req = urllib.request.Request(
+                self._url("/graph"),
+                headers={"Origin": "https://mindpulse.top", "Authorization": "Bearer mock-token"},
+            )
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(req)
+        self.assertEqual(cm.exception.code, 403)
+
+    def test_options_preflight_follows_configured_origin(self) -> None:
+        self._set_config(paperpulse_allowed_origins=["https://pp.example.com"])
+        req = urllib.request.Request(
+            self._url("/graph"),
+            headers={"Origin": "https://pp.example.com", "Access-Control-Request-Method": "GET"},
+            method="OPTIONS",
+        )
+        with urllib.request.urlopen(req) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers.get("Access-Control-Allow-Origin"), "https://pp.example.com")
+
     def test_options_preflight_allows_authorization_header(self) -> None:
         self._set_config()
         req = urllib.request.Request(

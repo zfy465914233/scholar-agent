@@ -114,6 +114,84 @@ class TestImportPaperPulse(unittest.TestCase):
         self.assertFalse(_host_header_is_loopback("localhost.attacker.com"))
         self.assertFalse(_host_header_is_loopback("127.0.0.1.attacker.com"))
 
+    def test_allowed_origin_absent_key_keeps_default(self) -> None:
+        from scholar_agent.adapters.http_server import _configured_origins, _is_allowed_origin
+
+        self.assertEqual(_configured_origins({}), ("https://mindpulse.top",))
+        # An explicit null is the same as not writing the key.
+        self.assertEqual(_configured_origins({"paperpulse_allowed_origins": None}), ("https://mindpulse.top",))
+        self.assertTrue(_is_allowed_origin("https://mindpulse.top", _configured_origins({})))
+        self.assertFalse(_is_allowed_origin("https://pp.example.com", _configured_origins({})))
+
+    def test_allowed_origin_configured_list_replaces_default(self) -> None:
+        from scholar_agent.adapters.http_server import _configured_origins, _is_allowed_origin
+
+        allowed = _configured_origins(
+            {"paperpulse_allowed_origins": ["https://pp.example.com", "HTTP://10.0.0.5:8080"]}
+        )
+        self.assertEqual(allowed, ("https://pp.example.com", "http://10.0.0.5"))
+        # Scheme and host match on any port, like the built-in entry always did.
+        self.assertTrue(_is_allowed_origin("https://pp.example.com", allowed))
+        self.assertTrue(_is_allowed_origin("https://pp.example.com:8443", allowed))
+        self.assertTrue(_is_allowed_origin("http://10.0.0.5:9000", allowed))
+        # Once the key is set, the default origin is gone.
+        self.assertFalse(_is_allowed_origin("https://mindpulse.top", allowed))
+        # Same host with another scheme, or a look-alike host, stays out.
+        self.assertFalse(_is_allowed_origin("http://pp.example.com", allowed))
+        self.assertFalse(_is_allowed_origin("https://pp.example.com.attacker.com", allowed))
+        self.assertFalse(_is_allowed_origin("https://attacker.com/pp.example.com", allowed))
+        self.assertFalse(_is_allowed_origin("https://pp.example.com@attacker.com", allowed))
+        # Loopback http cannot be switched off.
+        self.assertTrue(_is_allowed_origin("http://localhost:3000", allowed))
+        self.assertTrue(_is_allowed_origin("http://127.0.0.1", allowed))
+
+    def test_allowed_origin_empty_or_wrong_type_leaves_loopback_only(self) -> None:
+        from scholar_agent.adapters.http_server import _configured_origins, _is_allowed_origin
+
+        for value in ([], (), {"origin": "https://pp.example.com"}, 42):
+            allowed = _configured_origins({"paperpulse_allowed_origins": value})
+            self.assertEqual(allowed, (), value)
+            self.assertFalse(_is_allowed_origin("https://mindpulse.top", allowed), value)
+            self.assertTrue(_is_allowed_origin("http://localhost:3000", allowed), value)
+        # A single string is accepted as a one-entry list.
+        self.assertEqual(
+            _configured_origins({"paperpulse_allowed_origins": "https://pp.example.com"}), ("https://pp.example.com",)
+        )
+
+    def test_allowed_origin_invalid_entries_are_skipped(self) -> None:
+        from scholar_agent.adapters.http_server import _configured_origins
+
+        allowed = _configured_origins(
+            {
+                "paperpulse_allowed_origins": [
+                    "  https://ok.example.com  ",
+                    "ftp://x.example.com",
+                    "nonsense",
+                    "https://",
+                    42,
+                    None,
+                ]
+            }
+        )
+        self.assertEqual(allowed, ("https://ok.example.com",))
+
+    def test_allowed_origin_reads_config_when_not_given(self) -> None:
+        from scholar_agent.adapters import http_server
+
+        with patch.object(
+            http_server,
+            "load_config",
+            return_value={"paperpulse_allowed_origins": ["https://pp.example.com"]},
+        ):
+            self.assertTrue(http_server._is_allowed_origin("https://pp.example.com"))
+            self.assertFalse(http_server._is_allowed_origin("https://mindpulse.top"))
+
+        # A config that cannot be read falls back to the default allowlist instead of
+        # widening or narrowing it silently.
+        with patch.object(http_server, "load_config", side_effect=RuntimeError("boom")):
+            self.assertTrue(http_server._is_allowed_origin("https://mindpulse.top"))
+            self.assertFalse(http_server._is_allowed_origin("https://pp.example.com"))
+
     def test_configured_index_path_falls_back_when_empty(self) -> None:
         from scholar_agent.engine.scholar_config import _configured_index_path
 

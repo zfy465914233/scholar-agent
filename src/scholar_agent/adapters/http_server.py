@@ -9,6 +9,9 @@ owns only the HTTP layer.
 
 Authentication: when ``paperpulse_token`` is configured it is strictly
 enforced; otherwise requests are restricted to loopback peers/origins.
+Every request also has to pass an origin allowlist: loopback http origins
+always, plus the remote origins named by ``paperpulse_allowed_origins`` in
+the config file (see :func:`_configured_origins`).
 """
 
 from __future__ import annotations
@@ -18,32 +21,87 @@ import json
 import logging
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import TYPE_CHECKING
+from urllib.parse import urlparse
 
 from scholar_agent.engine.index_lifecycle import async_reindex as _async_reindex
 from scholar_agent.engine.scholar_config import _configured_index_path, load_config
 
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
 logger = logging.getLogger(__name__)
 
+#: Remote origins allowed on the loopback endpoints when the config says nothing else.
+DEFAULT_PAPERPULSE_ORIGINS: tuple[str, ...] = ("https://mindpulse.top",)
+#: Config key holding the list of remote origins. Absent means DEFAULT_PAPERPULSE_ORIGINS.
+PAPERPULSE_ORIGINS_KEY = "paperpulse_allowed_origins"
 
-def _is_allowed_origin(origin: str | None) -> bool:
-    if not origin:
-        return False
-    from urllib.parse import urlparse
 
+def _origin_parts(origin: str) -> tuple[str, str] | None:
+    """Split an origin into ``(scheme, hostname)``, or None when it is not a usable http(s) origin.
+
+    The port is deliberately dropped: an allowlist entry matches any port on its host,
+    which is how the built-in ``https://mindpulse.top`` entry has always behaved.
+    """
     try:
         parsed = urlparse(origin)
         if parsed.scheme not in ("http", "https"):
-            return False
+            return None
         hostname = parsed.hostname
         if not hostname:
-            return False
-        if parsed.scheme == "https" and hostname == "mindpulse.top":
-            return True
-        if parsed.scheme == "http" and hostname in ("localhost", "127.0.0.1"):
-            return True
+            return None
+        return parsed.scheme, hostname.lower()
     except Exception:
-        pass
-    return False
+        return None
+
+
+def _configured_origins(config: dict | None = None) -> tuple[str, ...]:
+    """Return the remote origins allowed besides loopback.
+
+    Read from ``paperpulse_allowed_origins`` in the config file. When the key is absent
+    the historical default applies. When it is present the list replaces the default,
+    so an empty list leaves loopback as the only way in. Entries that are not
+    ``http(s)://host`` origins are skipped with a warning.
+    """
+    try:
+        raw = (load_config() if config is None else config).get(PAPERPULSE_ORIGINS_KEY)
+    except Exception:
+        logger.exception("could not read %s; falling back to the default origin allowlist", PAPERPULSE_ORIGINS_KEY)
+        return DEFAULT_PAPERPULSE_ORIGINS
+    if raw is None:
+        return DEFAULT_PAPERPULSE_ORIGINS
+    if isinstance(raw, str):
+        raw = [raw]
+    if not isinstance(raw, (list, tuple)):
+        logger.warning("%s must be a list of origins; treating it as empty (loopback only)", PAPERPULSE_ORIGINS_KEY)
+        return ()
+    allowed: list[str] = []
+    for item in raw:
+        parts = _origin_parts(item.strip()) if isinstance(item, str) else None
+        if parts is None:
+            logger.warning("%s: %r is not an http(s) origin; skipping it", PAPERPULSE_ORIGINS_KEY, item)
+            continue
+        allowed.append(f"{parts[0]}://{parts[1]}")
+    return tuple(allowed)
+
+
+def _is_allowed_origin(origin: str | None, allowed_origins: Sequence[str] | None = None) -> bool:
+    """True for loopback http origins and for origins on ``allowed_origins``.
+
+    ``allowed_origins`` is normally omitted; it is then read from the config
+    (see :func:`_configured_origins`). Loopback http is always allowed and cannot
+    be switched off.
+    """
+    parts = _origin_parts(origin or "")
+    if parts is None:
+        return False
+    scheme, hostname = parts
+    if scheme == "http" and hostname in ("localhost", "127.0.0.1"):
+        return True
+    if allowed_origins is None:
+        allowed_origins = _configured_origins()
+    return any(_origin_parts(allowed) == (scheme, hostname) for allowed in allowed_origins)
 
 
 def _is_loopback_host(value: str) -> bool:
@@ -119,8 +177,6 @@ class ScholarAgentLocalServer(BaseHTTPRequestHandler):
         if origin is None:
             is_local_origin = _is_loopback_peer(str(self.client_address[0]))
         else:
-            from urllib.parse import urlparse
-
             try:
                 parsed = urlparse(origin)
                 is_local_origin = bool(parsed.hostname and _is_loopback_host(parsed.hostname))

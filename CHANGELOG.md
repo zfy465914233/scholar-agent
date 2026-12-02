@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `paperpulse_allowed_origins` in the config file sets which browser origins may call the loopback sync endpoints (`/import-markdown`, `/graph`) besides `http://localhost` / `http://127.0.0.1`. Unset keeps the previous behaviour (`https://mindpulse.top`); a self-hosted PaperPulse is allowed by listing its origin.
 - `SCHOLAR_TOOLSET` now selects which tools the server exposes: unset / `default` / `all` = everything; otherwise a comma, space or `+` separated list of groups — `core` (knowledge read/write), `paper` (graph, PaperPulse import and the academic tools), `maintenance` (read-only governance scans). An unknown group aborts startup with the legal values.
 - `query_knowledge` returns `knowledge_status` (`total_cards`, `draft_backlog`) computed from the already-loaded index; `lint_knowledge` returns `draft_backlog` as well. The count follows the card lifecycle state, so it drops as cards are promoted through `review_card`.
 - Index documents carry `review_status` next to `confidence`. The index schema version is now 3, so an index built by an earlier version is rebuilt in full once on first use — incremental rebuilds only re-parse changed cards, and would otherwise keep counting already-reviewed cards as drafts.

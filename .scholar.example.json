@@ -7,6 +7,8 @@
   "_paperpulse_comment": "PaperPulse cloud sync. paperpulse_token is the short-lived login JWT: it guards the loopback endpoints (/import-markdown, /graph) via 'Authorization: Bearer <token>' and authenticates 'scholar-agent graph sync'. No refresh flow — when it expires, log in to PaperPulse again and paste the new token here. Leave empty to restrict the loopback server to loopback origins/peers only.",
   "paperpulse_url": "https://mindpulse.top",
   "paperpulse_token": "",
+  "_paperpulse_origins_comment": "Browser origins allowed to call the loopback endpoints (/import-markdown, /graph) besides http://localhost and http://127.0.0.1. An entry matches scheme + host on any port. Omit this key to keep the default. A self-hosted PaperPulse needs its own origin here, e.g. [\"https://pp.example.com\"]; [] leaves loopback only.",
+  "paperpulse_allowed_origins": ["https://mindpulse.top"],
 
   "academic": {
     "search": {

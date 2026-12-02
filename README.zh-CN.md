@@ -29,7 +29,7 @@
 ## MindPulse 学术套件 (MindPulse Academic Suite)
 
 > [!NOTE]
-> **状态（2026-11-30）：** `https://mindpulse.top` 托管版 PaperPulse 已于 2026-09-28 随服务器到期下线，本节的云端一侧按原文不可用。集成代码完好，可对接**自部署的 PaperPulse**——在 `.scholar.json` 里把 `paperpulse_url` 指向你的实例即可。`import_paperpulse_note` 与 `scholar-agent graph sync` 是服务端直接请求该地址，任意 origin 均可。浏览器「一键同步」走的回环路径（`/import-markdown`、`/graph`）另有一层 origin 白名单，只放行 `https://mindpulse.top` 或 `http://localhost` / `http://127.0.0.1`，因此自部署实例需从 localhost 提供服务才能走通这条路径。
+> **状态（2026-11-30）：** `https://mindpulse.top` 托管版 PaperPulse 已于 2026-09-28 随服务器到期下线，本节的云端一侧按原文不可用。集成代码完好，可对接**自部署的 PaperPulse**——在 `.scholar.json` 里把 `paperpulse_url` 指向你的实例即可。`import_paperpulse_note` 与 `scholar-agent graph sync` 是服务端直接请求该地址，任意 origin 均可。浏览器「一键同步」走的回环路径（`/import-markdown`、`/graph`）另有一层 origin 白名单：`http://localhost` / `http://127.0.0.1` 始终放行，再加上配置项 `paperpulse_allowed_origins` 里列出的来源（默认 `["https://mindpulse.top"]`）。自部署实例把自己的来源写进去即可，例如 `"paperpulse_allowed_origins": ["https://pp.example.com"]`。写了这个列表就替换默认值；写空列表表示只放行本机。
 
 Scholar Agent 是 **MindPulse 学术套件** 的一部分，形成了本地开源工具与云端全托管服务之间的强大协同：
 
