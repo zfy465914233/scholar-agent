@@ -19,7 +19,6 @@ REQUIRED_SDIST_PATHS = frozenset(
         "assets/banner.svg",
         "assets/demo.gif",
         "docs/comparison.md",
-        "src/scholar_agent/engine/clock.py",
         "src/scholar_agent/schemas/answer.schema.json",
         "src/scholar_agent/skills/scholar-agent/SKILL.md",
         "src/scholar_agent/templates/knowledge-card-template.md",
@@ -29,7 +28,6 @@ REQUIRED_SDIST_PATHS = frozenset(
 
 REQUIRED_WHEEL_PATHS = frozenset(
     {
-        "scholar_agent/engine/clock.py",
         "scholar_agent/schemas/answer.schema.json",
         "scholar_agent/skills/scholar-agent/SKILL.md",
         "scholar_agent/templates/knowledge-card-template.md",

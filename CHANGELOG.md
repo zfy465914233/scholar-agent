@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - `requirements.txt` — dependencies are declared in `pyproject.toml` only.
+- Removed 14 unreachable legacy research-pipeline modules under `scholar_agent.engine` (`agent`, `build_answer_context`, `build_evidence_pack`, `clock`, `distill_knowledge`, `exceptions`, `knowledge_governance`, `migrate_hierarchy`, `orchestrate_research`, `promote_draft`, `render_answer_bundle`, `run_eval`, `run_pipeline`, and `search_providers.arxiv_provider`). None were imported by any MCP tool or CLI subcommand, none had recorded usage, and they duplicated the active knowledge tools. All MCP tools, CLI subcommands, and top-level package APIs are unchanged; only direct `python -m scholar_agent.engine.<module>` invocations of those modules are no longer available (bump the minor version on the next release).
 
 ### Fixed
 
